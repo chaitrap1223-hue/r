@@ -1,0 +1,618 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly | Create Account</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d2ff; /* Electric Blue */
+            --primary-hover: #3a7bd5;
+            --bg-dark: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.7);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Video/Image */
+        .page-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .page-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .overlay-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.75) 50%, rgba(15, 23, 42, 0.6) 100%);
+        }
+
+        /* Return Home Button */
+        .return-home-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .return-home-btn:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        /* Page Layout */
+        .page-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .page-heading h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-heading p {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* Login Container */
+        .login-container {
+            display: flex;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            min-height: 500px;
+        }
+
+        .login-form-side {
+            flex: 1;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-info-side {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 60px 50px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .login-info-side::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+        }
+
+        .info-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .brand-logo {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* Form Elements */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .password-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        .input-wrapper.error-border {
+            border-color: var(--error);
+        }
+
+        .input-wrapper i {
+            padding: 0 15px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .toggle-password:hover {
+            color: var(--text-light);
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 16px 15px 16px 0;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.85rem;
+            height: 14px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #0f172a;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-glow:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        .full-width {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .signup-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .signup-link:hover {
+            color: var(--primary);
+        }
+
+        /* Loader */
+        #page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.4s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .loader-content i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+            }
+            .login-info-side {
+                padding: 40px;
+                min-height: 250px;
+            }
+            .login-form-side {
+                padding: 40px;
+            }
+            .page-heading h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .page-wrapper {
+                padding: 20px;
+            }
+            .return-home-btn {
+                top: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="page-loader">
+        <div class="loader-content">
+            <i class="fa-solid fa-car"></i>
+            <p style="color: white; font-weight: 500; margin-top: 10px;">Loading...</p>
+        </div>
+    </div>
+
+    <div class="page-bg">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Automotive Background">
+        <div class="overlay-gradient"></div>
+    </div>
+
+    <a href="index.html" class="return-home-btn">
+        <i class="fa-solid fa-arrow-left"></i> Home
+    </a>
+
+    <div class="page-wrapper">
+        <div class="page-heading fade-in">
+            <h1>Join Stackly</h1>
+            <p>"Begin your journey into automotive excellence."</p>
+        </div>
+
+        <div class="login-container fade-in-up">
+            <div class="login-form-side">
+                <form id="register-form" novalidate>
+                    <style>
+                        .role-toggle {
+                            display: flex;
+                            background: rgba(15, 23, 42, 0.5);
+                            border: 1px solid var(--border-color);
+                            border-radius: 12px;
+                            overflow: hidden;
+                        }
+                        .role-toggle input[type="radio"] {
+                            display: none;
+                        }
+                        .role-toggle .role-option {
+                            flex: 1;
+                            text-align: center;
+                            padding: 14px 0;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            font-size: 1rem;
+                            color: var(--text-muted);
+                            margin: 0;
+                            font-weight: 500;
+                        }
+                        .role-toggle .role-option:first-of-type {
+                            border-right: 1px solid var(--border-color);
+                        }
+                        .role-toggle .role-option:hover {
+                            background: rgba(255, 255, 255, 0.05);
+                            color: var(--text-light);
+                        }
+                        .role-toggle input[type="radio"]:checked + .role-option {
+                            background: var(--primary);
+                            color: #0f172a;
+                            font-weight: 600;
+                        }
+                    </style>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <div class="role-toggle">
+                            <input type="radio" id="role-client" name="role" value="client" checked>
+                            <label for="role-client" class="role-option">Client</label>
+                            
+                            <input type="radio" id="role-admin" name="role" value="admin">
+                            <label for="role-admin" class="role-option">Admin</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="fullname" name="fullname" placeholder="James Bond" autocomplete="name">
+                        </div>
+                        <span class="error-msg" id="fullname-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="vip@example.com" autocomplete="email">
+                        </div>
+                        <span class="error-msg" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password (Min. 8 characters)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="new-password">
+                            <i class="fa-solid fa-eye-slash toggle-password" id="toggle-password"></i>
+                        </div>
+                        <span class="error-msg" id="password-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-glow full-width">Create Account</button>
+
+                    <div class="auth-links">
+                        <span>Already have an account?</span>
+                        <a href="login.html" class="signup-link">Log In</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="login-info-side">
+                <div class="info-content">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h2>Exclusive Access</h2>
+                    <p>Join the Stackly community to track your vehicle's service history, book priority slots, and experience unmatched automotive care.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('page-loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.display = 'none'; }, 400);
+            }, 300);
+        });
+
+        // Password visibility toggle
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            if(type === 'password') {
+                togglePassword.classList.remove('fa-eye');
+                togglePassword.classList.add('fa-eye-slash');
+            } else {
+                togglePassword.classList.remove('fa-eye-slash');
+                togglePassword.classList.add('fa-eye');
+            }
+        });
+
+        const form = document.getElementById('register-form');
+        const fullname = document.getElementById('fullname');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        
+        const fullnameError = document.getElementById('fullname-error');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+
+        const isValidEmail = (email) => {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        };
+
+        const clearErrors = () => {
+            fullnameError.innerText = '';
+            emailError.innerText = '';
+            passwordError.innerText = '';
+            document.querySelectorAll('.input-wrapper').forEach(wrapper => {
+                wrapper.classList.remove('error-border');
+            });
+        };
+
+        const showError = (element, errorSpan, message) => {
+            errorSpan.innerText = message;
+            element.parentElement.classList.add('error-border');
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearErrors();
+            let isFormValid = true;
+
+            if (fullname.value.trim() === '') {
+                showError(fullname, fullnameError, 'Full Name is required');
+                isFormValid = false;
+            }
+
+            if (email.value.trim() === '') {
+                showError(email, emailError, 'Email is required');
+                isFormValid = false;
+            } else if (!isValidEmail(email.value.trim())) {
+                showError(email, emailError, 'Please enter a valid email address');
+                isFormValid = false;
+            }
+
+            if (password.value === '') {
+                showError(password, passwordError, 'Password is required');
+                isFormValid = false;
+            } else if (password.value.length < 8) {
+                showError(password, passwordError, 'Password must be at least 8 characters long');
+                isFormValid = false;
+            }
+
+            if (isFormValid) {
+                const btn = e.target.querySelector('button');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+                
+                setTimeout(() => {
+                    // Redirect directly to login page on success
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
